@@ -1,0 +1,37 @@
+{
+  "Kirthiversha": [
+    {
+      "timestamp": "08:20:28",
+      "sign": "CLASSROOM",
+      "response": "CLASSROOM is at Buildings C & D 🏫",
+      "user": "Kirthiversha"
+    }
+  ],
+  "Devsri": [],
+  "Dhanya": [
+    {
+      "timestamp": "08:20:59",
+      "sign": "HELP",
+      "response": "Hello Dhanya! I'm here to help with your ECE-related questions. What do you need assistance with today?",
+      "user": "Dhanya"
+    },
+    {
+      "timestamp": "08:21:00",
+      "sign": "HELP",
+      "response": "Hello Dhanya! I'm here to help with ECE-related questions. What topic do you need assistance with today?",
+      "user": "Dhanya"
+    },
+    {
+      "timestamp": "08:21:06",
+      "sign": "YES",
+      "response": "Welcome, Dhanya! Excited to help you with Electrical Engineering questions as a Year 3 ECE student. Let's get started!",
+      "user": "Dhanya"
+    },
+    {
+      "timestamp": "08:21:07",
+      "sign": "LIBRARY",
+      "response": "Welcome Dhanya! The library is here to support your ECE studies, feel free to ask for help or resources.",
+      "user": "Dhanya"
+    }
+  ]
+}

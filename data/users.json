@@ -1,0 +1,20 @@
+{
+  "Kirthiversha": {
+    "name": "Kirthiversha",
+    "department": "CSE",
+    "year": "4",
+    "registered_at": "2026-03-29 17:03:22"
+  },
+  "Devsri": {
+    "name": "Devsri",
+    "department": "EEE",
+    "year": "1",
+    "registered_at": "2026-03-29 17:03:22"
+  },
+  "Dhanya": {
+    "name": "Dhanya",
+    "department": "ECE",
+    "year": "3",
+    "registered_at": "2026-03-29 17:03:22"
+  }
+}

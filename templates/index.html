@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sign Language Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👥 Users</h2>
+                <button class="btn-add-user" onclick="showRegisterModal()">+ Add User</button>
+            </div>
+            
+            <div class="user-list" id="userList">
+                <!-- Users loaded by JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="current-user" id="currentUser">
+                    <div class="avatar">👤</div>
+                    <div class="user-info">
+                        <h3 id="userName">Select a User</h3>
+                        <p id="userDetails">-</p>
+                    </div>
+                </div>
+                <div class="camera-status" id="cameraStatus">
+                    <span class="status-dot"></span>
+                    Camera Off
+                </div>
+            </header>
+
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <div class="camera-feed" id="cameraFeed">
+                        <div class="waiting-message">
+                            <h3>Waiting...</h3>
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                    <img id="videoStream" style="display: none;" alt="Camera Feed" />
+                </div>
+                
+                <div class="camera-controls">
+                    <button class="btn btn-primary" id="startCamera" onclick="toggleCamera()">
+                        📹 Start Camera
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearChat()">
+                        🗑️ Clear Chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Assistant Chat -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <span class="bot-avatar">🤖</span>
+                        <h3>AI Assistant</h3>
+                    </div>
+                    <div class="chat-status">
+                        <span class="status-dot online"></span>
+                        Online
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>👋 Hi! I'm your AI assistant. Show me your sign language gestures and I'll respond intelligently. Try signing: HELP, CANTEEN, LIBRARY, or CLASSROOM</p>
+                            <span class="message-time" id="welcomeTime"></span>
+                            <div class="message-feedback">
+                                <button class="feedback-btn helpful" onclick="giveFeedback(true)">👍 Helpful</button>
+                                <button class="feedback-btn not-helpful" onclick="giveFeedback(false)">👎 Not Helpful</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-btn" onclick="quickAction('HELP')">
+                        <span class="btn-icon">🆘</span>
+                        Help
+                    </button>
+                    <button class="quick-btn" onclick="quickAction('CANTEEN')">
+                        <span class="btn-icon">🍴</span>
+                        Canteen
+                    </button>
+                    <button class="quick-btn" onclick="quickAction('LIBRARY')">
+                        <span class="btn-icon">📚</span>
+                        Library
+                    </button>
+                    <button class="quick-btn" onclick="quickAction('CLASSROOM')">
+                        <span class="btn-icon">🏫</span>
+                        Classroom
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Register User Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register New User</h3>
+                <button class="close-btn" onclick="closeRegisterModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="userName">Name</label>
+                        <input type="text" id="userName" name="userName" required 
+                               placeholder="Enter your name" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="userDept">Department</label>
+                        <input type="text" id="userDept" name="userDept" required 
+                               placeholder="e.g., CSE, EEE, ECE" autocomplete="organization">
+                    </div>
+                    <div class="form-group">
+                        <label for="userYear">Year</label>
+                        <select id="userYear" name="userYear" required>
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        📸 Register User
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
